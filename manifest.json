@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "asides",
+  "name": "asides",
+  "version": "1.0.0",
+  "description": "Your asides beside your chats: read them, and send them to an agent with their screenshots.",
+  "author": "Mihai-Cristian Farcaș",
+  "homepage": "https://github.com/mihaicristianfarcas/diri-asides",
+  "icon": "annotate-region",
+  "entry": "plugin.js",
+  "permissions": [
+    "exec:asides",
+    "fs:read:~/.asides/history",
+    "threads:read",
+    "threads:send",
+    "url:https",
+    "skills"
+  ],
+  "mcpServers": {
+    "asides": { "command": "asides", "args": ["mcp"] }
+  }
+}
