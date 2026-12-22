@@ -96,7 +96,8 @@ async function open(id, see) {
     }));
     if (opening !== id) return;
     if (shown?.id !== id) ui.scrollTo(0, 1);
-    shown = { id, message, images, pieces: pieces(message, record.pins ?? []) };
+    const scale = record.pins?.find((p) => p.spot?.scale)?.spot.scale ?? 2; // pixels a point, of the screen it was taken on
+    shown = { id, message, images, scale, pieces: pieces(message, record.pins ?? []) };
   }
   if (see) reading = true;
 }
@@ -293,9 +294,9 @@ function said(text, width, colors) {
   };
 }
 
-function picture(image, width) {
+function picture(image, scale, width) {
   if (!image) return paragraph("This screenshot is gone", width, 12, 17, "muted");
-  const w = Math.min(image.w / 2, width); // taken at two pixels a point
+  const w = Math.min(image.w / scale, width);
   const h = (w * image.h) / image.w;
   return {
     h,
@@ -376,7 +377,7 @@ function blocks(width) {
   const colors = new Map(shown.pieces.flatMap((p) => (p.kind === "pins" ? p.items.map((i) => [i.number, i.color]) : [])));
   return shown.pieces.map((p) => {
     if (p.kind === "said") return said(p.text, width, colors);
-    if (p.kind === "image") return picture(shown.images.get(p.path), width);
+    if (p.kind === "image") return picture(shown.images.get(p.path), shown.scale, width);
     const left = labelRoom(p.kind === "pins" ? p.items.flatMap(facts) : p.items);
     if (p.kind === "pins") return panel(p.items.map((i) => pin(i, width - 24, left)), width, 12, true);
     return panel(p.items.map((i) => fact(i, width - 24, left)), width, 10, false);

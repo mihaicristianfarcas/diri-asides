@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "asides",
   "name": "asides",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your asides beside your chats: read them, and send them to an agent with their screenshots.",
   "author": "Mihai-Cristian Farcaș",
   "homepage": "https://github.com/mihaicristianfarcas/diri-asides",
