@@ -403,7 +403,7 @@ function drawAside(aside, x, w, h, back) {
   const width = Math.min(680, w - 48);
   const log = deliveries(aside);
   const history = (log.length ? log : [null]).map((d) =>
-    paragraph(d ? `${went(d)}, ${dayOf(new Date(d.at)) === dayOf(aside.at) ? "" : `${dayOf(new Date(d.at))}, `}${clock(new Date(d.at))}${d.error ? `. ${d.error}` : ""}` : went(d), width, 12, 18, d?.error ? "bad" : "muted"));
+    paragraph(d ? `${went(d)}, ${dayOf(new Date(d.at)) === dayOf(aside.at) ? "" : `${dayOf(new Date(d.at)).replace(/^[TY](?=oday|esterday)/, (c) => c.toLowerCase())}, `}${clock(new Date(d.at))}${d.error ? `. ${d.error}` : ""}` : went(d), width, 12, 18, d?.error ? "bad" : "muted"));
   const all = blocks(width);
   const high = history.reduce((sum, l) => sum + l.h, 0) + all.reduce((sum, b) => sum + GAP + b.h, 0) + 24;
   const bottom = h - BAR;
