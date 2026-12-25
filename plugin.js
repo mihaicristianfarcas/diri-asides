@@ -58,6 +58,7 @@ async function refresh() {
     return;
   }
   if (mine !== turn) return; // more was typed since
+  const began = asides !== null;
   const newest = asides?.[0]?.id;
   missing = false;
   asides = list.map((a) => ({
@@ -72,7 +73,7 @@ async function refresh() {
   if (!first) {
     shown = null;
     opening = "";
-  } else if (awaited && newest !== undefined && first !== newest && !words.length) {
+  } else if (awaited && began && first !== newest && !words.length) {
     awaited = false;
     open(first, true);
   } else open(shown && has(shown.id) && shown.id !== newest ? shown.id : first, reading); // a new one takes the newest's place
@@ -487,10 +488,11 @@ function drawList(w, h, wide) {
     awaited = true;
     run("open");
   }
-  if (!asides) {
-    if (problem) paragraph(problem, w - 48, 13, 19, "bad").draw(24, TOP + 10);
+  if (problem && !asides?.length) {
+    paragraph(problem, w - 48, 13, 19, "bad").draw(24, TOP + 10);
     return;
   }
+  if (!asides) return;
   if (!asides.length) {
     draw.text(search.trim() ? "Nothing found" : "No asides yet", 24, TOP + 10, w - 48, 13, "muted");
     return;
