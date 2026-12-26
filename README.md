@@ -7,11 +7,9 @@ Read them with their pins and screenshots, and send one to the chat next to it.
 
 ## Install
 
-1. Install [asides](https://asides.mihaicristian.dev/#install), 2.2.1 or later.
+1. Install [asides](https://asides.mihaicristian.dev/#install), 2.2.1 or later, and
+   [Diri](https://diri.sh), 2.0.19 or later.
 2. In Diri, open **Settings › Plugins**, add `mihaicristianfarcas/diri-asides`, and allow it.
-
-Diri can't add plugins in a release yet. Until it can, build it from
-[the pull request](https://github.com/cristicretu/diri/pull/1655) that brings them.
 
 ## Use
 
